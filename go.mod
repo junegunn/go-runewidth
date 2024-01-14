@@ -1,4 +1,4 @@
-module github.com/mattn/go-runewidth
+module github.com/junegunn/go-runewidth
 
 go 1.16
 
