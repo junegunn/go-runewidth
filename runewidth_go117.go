@@ -131,7 +131,7 @@ func (c *Condition) RuneWidth(r rune) int {
 			return 1
 		case inTable(r, narrow):
 			return 1
-		case inTables(r, nonprint, combining):
+		case inTables(r, nonprint, combining, diacritics):
 			return 0
 		case inTable(r, doublewidth):
 			return 2
@@ -140,7 +140,7 @@ func (c *Condition) RuneWidth(r rune) int {
 		}
 	} else {
 		switch {
-		case inTables(r, nonprint, combining):
+		case inTables(r, nonprint, combining, diacritics):
 			return 0
 		case inTable(r, narrow):
 			return 1
