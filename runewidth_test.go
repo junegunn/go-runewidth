@@ -72,8 +72,8 @@ func TestRuneWidthChecksums(t *testing.T) {
 		eastAsianWidth bool
 		wantSHA        string
 	}{
-		{"ea-no", false, "20edd7e090af47971c0966b7945011f1700a77ce2abffac3ccc4596981ba6b15"},
-		{"ea-yes", true, "cfa17609ed5c358d582a52a233416c3f6a02248314b0b0b3c91f8214cd5588c2"},
+		{"ea-no", false, "84e8caac502b76f050ecefd4f10c39297479282b8f71d2154586de0813c66eb7"},
+		{"ea-yes", true, "0ebf81b69bd5c78a04e21214de749b518204a15c4344612c7c42d75e4151f5d3"},
 	}
 
 	for _, testcase := range testcases {
@@ -108,8 +108,8 @@ func TestDefaultLUT(t *testing.T) {
 		eastAsianWidth bool
 		wantSHA        string
 	}{
-		{"ea-no", false, "20edd7e090af47971c0966b7945011f1700a77ce2abffac3ccc4596981ba6b15"},
-		{"ea-yes", true, "cfa17609ed5c358d582a52a233416c3f6a02248314b0b0b3c91f8214cd5588c2"},
+		{"ea-no", false, "84e8caac502b76f050ecefd4f10c39297479282b8f71d2154586de0813c66eb7"},
+		{"ea-yes", true, "0ebf81b69bd5c78a04e21214de749b518204a15c4344612c7c42d75e4151f5d3"},
 	}
 
 	old := os.Getenv("RUNEWIDTH_EASTASIAN")
