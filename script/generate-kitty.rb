@@ -16,6 +16,6 @@ go_ranges = ranges.map { |r| "{0x#{r.begin.to_s(16)}, 0x#{r.end.to_s(16)}}" }.jo
 puts <<~OUTPUT
   package runewidth
 
-  // https://sw.kovidgoyal.net/kitty/_downloads/f0a0de9ec8d9ff4456206db8e0814937/rowcolumn-diacritics.txt
+  // #{DIACRITICS}
   var diacritics = table{#{go_ranges}}
 OUTPUT
