@@ -279,6 +279,14 @@ var stringwidthtests = []struct {
 	{"■㈱の世界①", 10, 12},
 	{"スター☆", 7, 8},
 	{"つのだ☆HIRO", 11, 12},
+	{"▶", 1, 2},
+	{"▶️", 2, 2},
+	{"🐿", 1, 2},
+	{"🐿︎", 1, 2},
+	{"🐿️", 2, 2},
+	{"🙁", 2, 2},
+	{"🇦🇨", 2, 2},
+	{"☹️", 2, 2},
 }
 
 func TestStringWidth(t *testing.T) {
@@ -507,5 +515,13 @@ func TestZeroWidthJoiner(t *testing.T) {
 		if got := c.StringWidth(tt.in); got != tt.want {
 			t.Errorf("StringWidth(%q) = %d, want %d", tt.in, got, tt.want)
 		}
+	}
+}
+
+func TestAmbiguousEmoji(t *testing.T) {
+	for _, r := range []rune{0x25B6, 0x1F468, 0x1F43F} {
+		fmt.Println(string(r)+"/", IsNeutralWidth(r), IsAmbiguousWidth(r))
+		fmt.Println(string([]rune{r, 0xfe0e}) + "/")
+		fmt.Println(string([]rune{r, 0xfe0f}) + "/")
 	}
 }

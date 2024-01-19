@@ -188,7 +188,7 @@ func (c *Condition) StringWidth(s string) (width int) {
 		cl, s, _, state = uniseg.FirstGraphemeClusterInString(s, state)
 		for index, r := range cl {
 			if index == 0 && inTable(r, emoji) {
-				chWidth = 2 // Not the optimal solution but it will work in most cases.
+				chWidth = emojiWidth(cl, c.EastAsianWidth)
 				break
 			}
 			chWidth += c.RuneWidth(r)
@@ -214,7 +214,7 @@ func (c *Condition) Truncate(s string, w int, tail string) string {
 		ch, substr, _, state = uniseg.FirstGraphemeClusterInString(substr, state)
 		for index, r := range ch {
 			if index == 0 && inTable(r, emoji) {
-				chWidth = 2 // Not the optimal solution but it will work in most cases.
+				chWidth = emojiWidth(ch, c.EastAsianWidth)
 				break
 			}
 			chWidth += c.RuneWidth(r)

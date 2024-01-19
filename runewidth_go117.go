@@ -182,7 +182,7 @@ func (c *Condition) StringWidth(s string) (width int) {
 		var chWidth int
 		for index, r := range g.Str() {
 			if index == 0 && inTable(r, emoji) {
-				chWidth = 2 // Not the optimal solution but it will work in most cases.
+				chWidth = emojiWidth(cl, c.EastAsianWidth)
 				break
 			}
 			chWidth += c.RuneWidth(r)
@@ -205,7 +205,7 @@ func (c *Condition) Truncate(s string, w int, tail string) string {
 		ch := g.Str()
 		for index, r := range ch {
 			if index == 0 && inTable(r, emoji) {
-				chWidth = 2 // Not the optimal solution but it will work in most cases.
+				chWidth = emojiWidth(ch, c.EastAsianWidth)
 				break
 			}
 			chWidth += c.RuneWidth(r)
